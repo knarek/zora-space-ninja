@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121014" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta
+      name="description"
+      content="Corra com Zora, a ETzinha ninja, pelo Japão feudal: corte frutas, desvie de shurikens e vença os ninjas pretos."
+      data-i18n-content="description"
+    />
+    <title data-i18n="pageTitle">Zora, Space Ninja — ameaças intermináveis</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="zora-icon.svg" />
+    <link rel="apple-touch-icon" href="zora-icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Zora, Space Ninja, início" data-i18n-aria-label="brandAria">
+          <img class="brand-mark" src="zora-icon.svg" alt="" aria-hidden="true" />
+          <span class="brand-name">zora <span>space ninja</span></span>
+        </a>
+        <div class="top-note"><span class="live-dot"></span><span data-i18n="tagline">ameaças intermináveis</span></div>
+        <div class="top-actions">
+          <label class="sr-only" for="language-select" data-i18n="languageLabel">Idioma / Language</label>
+          <select class="language-select" id="language-select" aria-label="Idioma" data-i18n-aria-label="languageLabel">
+            <option value="pt-BR">Português</option>
+            <option value="en">English</option>
+          </select>
+          <button class="install-button" id="install-button" type="button" data-i18n="installApp" hidden>Instalar app</button>
+          <button class="icon-button" id="pause-button" type="button" aria-label="Pausar jogo" data-i18n-aria-label="pauseGame" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14M16 5v14" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="game-section" aria-label="Jogo Zora, Space Ninja" data-i18n-aria-label="gameSection">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow" data-i18n="eyebrow">A ETzinha ninja</p>
+            <h1><span data-i18n="headingStart">Zora,</span> <span data-i18n="headingEnd">Avante!</span></h1>
+          </div>
+          <div class="stats" aria-live="polite">
+            <div class="stat">
+              <span class="stat-label" data-i18n="points">pontos:</span>
+              <span class="stat-value" id="points">0</span>
+            </div>
+            <span class="stat-divider"></span>
+            <div class="stat">
+              <span class="stat-label" data-i18n="distance">distancia:</span>
+              <span class="stat-value"><span id="distance">0</span><small> m</small></span>
+            </div>
+            <span class="stat-divider"></span>
+            <div class="stat">
+              <span class="stat-label" data-i18n="day">dia</span>
+              <span class="stat-value" id="day">1</span>
+            </div>
+            <span class="stat-divider"></span>
+            <div class="stat">
+              <span class="stat-label" data-i18n="best">recorde</span>
+              <span class="stat-value"><span id="best">0</span><small> m</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-frame">
+          <div class="scene-wrap">
+            <svg
+              id="scene"
+              class="scene"
+              viewBox="0 0 1000 560"
+              preserveAspectRatio="xMinYMid slice"
+              role="img"
+              aria-label="Zora, uma ETzinha ninja de armadura vermelho e branco, correndo pelo Japão feudal entre toriis, bambus e montanhas, enquanto ninjas pretos vêm do lado oposto"
+              data-i18n-aria-label="sceneDescription"
+            >
+              <defs>
+                <!-- Céu do amanhecer; o game.js interpola as cores ao longo do dia -->
+                <linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop id="sky-stop-top" offset="0" stop-color="#8fa3b8" />
+                  <stop id="sky-stop-mid" offset="0.55" stop-color="#e8b48f" />
+                  <stop id="sky-stop-horizon" offset="1" stop-color="#e88a5f" />
+                </linearGradient>
+                <linearGradient id="mountain-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4c5a58" />
+                  <stop offset="1" stop-color="#2f3b3a" />
+                </linearGradient>
+                <linearGradient id="ground-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5a4232" />
+                  <stop offset="1" stop-color="#38281e" />
+                </linearGradient>
+                <linearGradient id="night-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0a1026" />
+                  <stop offset="1" stop-color="#16224a" />
+                </linearGradient>
+                <pattern id="ground-speckles" width="90" height="46" patternUnits="userSpaceOnUse">
+                  <ellipse cx="14" cy="12" rx="2.4" ry="1.3" fill="#241a12" opacity=".35" />
+                  <ellipse cx="58" cy="34" rx="3.2" ry="1.6" fill="#c98a5a" opacity=".3" />
+                  <circle cx="78" cy="9" r="1.3" fill="#241a12" opacity=".4" />
+                </pattern>
+
+                <!-- Montanhas com neve, ao fundo. O perfil começa e termina
+                     na mesma altura (228): a emenda do tile vira um pico
+                     contínuo, sem degrau. Cada capa de neve é centrada no
+                     seu pico, descendo pelas duas encostas. -->
+                <g id="mountain-tile">
+                  <path d="M0 228 110 268l52 44 118-142 82 94 104-128 112 148 78-88 104 112 84-118 88 96 68-58v172H0Z" fill="url(#mountain-gradient)" />
+                  <path d="M280 170 313 208 295 218 281 202 267 216 248 208Z" fill="#eef0e6" opacity=".85" />
+                  <path d="M466 136 499 180 480 190 465 174 450 188 430 180Z" fill="#f2f3ea" opacity=".9" />
+                  <path d="M656 196 689 232 671 242 657 226 642 240 624 232Z" fill="#e8ecdd" opacity=".85" />
+                  <path d="M844 190 877 226 861 236 848 220 835 234 818 226Z" fill="#dde2d2" opacity=".8" />
+                  <path d="M0 392q170-34 330 2t320-2q190-42 350 6v34H0Z" fill="#43584a" opacity=".75" />
+                </g>
+
+                <!-- Castelo e pagode, camada do meio -->
+                <g id="castle-tile">
+                  <path d="M0 440q240-30 480-6t520-4v42H0Z" fill="#3f5743" />
+                  <g>
+                    <path d="M120 438l14-58h96l14 58Z" fill="#e9e0cc" />
+                    <path d="M104 382q80-26 160 0l-16 12q-64-18-128 0Z" fill="#232028" />
+                    <path d="M146 370l8-40h60l8 40Z" fill="#f0e8d4" />
+                    <path d="M134 332q50-20 100 0l-12 10q-38-14-76 0Z" fill="#2e2a33" />
+                    <path d="M168 320l6-30h20l6 30Z" fill="#f6efdc" />
+                    <path d="M158 292q26-14 52 0l-8 8q-18-8-36 0Z" fill="#3a3540" />
+                    <rect x="176" y="398" width="16" height="24" fill="#4a3826" />
+                    <rect x="158" y="344" width="10" height="14" fill="#4a3826" />
+                    <rect x="200" y="344" width="10" height="14" fill="#4a3826" />
+                  </g>
+                  <g>
+                    <rect x="716" y="356" width="34" height="82" fill="#7e3b2e" />
+                    <path d="M692 362q41-18 82 0l-10 10q-31-12-62 0Z" fill="#232028" />
+                    <rect x="722" y="318" width="22" height="34" fill="#8a4433" />
+                    <path d="M702 324q31-15 62 0l-9 9q-22-10-44 0Z" fill="#2e2a33" />
+                    <rect x="727" y="288" width="12" height="26" fill="#964c38" />
+                    <path d="M712 294q21-12 42 0l-7 8q-14-7-28 0Z" fill="#3a3540" />
+                    <path d="M733 288v-22" stroke="#d9b45c" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="733" cy="262" r="4" fill="#d9b45c" />
+                  </g>
+                  <g fill="#33503a">
+                    <path d="m420 438 26-88 26 88Z" /><path d="m500 440 20-66 20 66Z" />
+                    <path d="m880 438 24-80 24 80Z" /><path d="m40 440 18-58 18 58Z" />
+                  </g>
+                </g>
+
+                <!-- Bambus e pinheiros, camada da frente -->
+                <g id="bamboo-tile">
+                  <path d="M0 462q260-22 520-4t480-2v30H0Z" fill="#3c5a3e" />
+                  <g stroke="#4c7a4a" stroke-width="7" stroke-linecap="round">
+                    <path d="M70 466V330" /><path d="M96 466V356" /><path d="M540 466V322" />
+                    <path d="M568 466V352" /><path d="M920 466V336" />
+                  </g>
+                  <g stroke="#6f9e5f" stroke-width="3" stroke-linecap="round" fill="none">
+                    <path d="M70 360q-34-16-52-4M70 344q30-22 52-14M96 386q-28-12-44-2" />
+                    <path d="M540 352q-36-16-54-4M540 336q30-22 52-14M568 380q-28-12-44-2" />
+                    <path d="M920 364q-32-14-50-4M920 348q28-20 50-12" />
+                  </g>
+                  <g>
+                    <path d="M300 466l6-64h10l6 64Z" fill="#4f3626" />
+                    <ellipse cx="311" cy="382" rx="58" ry="24" fill="#35543c" />
+                    <ellipse cx="282" cy="362" rx="40" ry="18" fill="#40664a" />
+                    <ellipse cx="342" cy="360" rx="36" ry="16" fill="#2c4a34" />
+                    <path d="M740 466l5-52h9l5 52Z" fill="#4f3626" />
+                    <ellipse cx="749" cy="398" rx="46" ry="20" fill="#35543c" />
+                    <ellipse cx="726" cy="382" rx="32" ry="15" fill="#40664a" />
+                  </g>
+                </g>
+
+                <!-- Torii vermelho -->
+                <g id="torii-art">
+                  <rect x="-78" y="-238" width="156" height="17" rx="6" fill="#c0392b" />
+                  <path d="M-88-238q88-16 176 0l-4 12q-84-13-168 0Z" fill="#a93226" />
+                  <rect x="-62" y="-196" width="124" height="12" rx="4" fill="#c0392b" />
+                  <rect x="-7" y="-221" width="14" height="25" fill="#a93226" />
+                  <path d="M-64-221h17l4 221h-25Z" fill="#c0392b" />
+                  <path d="M47-221h17l4 221H43Z" fill="#c0392b" />
+                  <path d="M-64-221h6l3 221h-13Z" fill="#e0584a" opacity=".7" />
+                  <path d="M47-221h6l3 221H43Z" fill="#e0584a" opacity=".7" />
+                </g>
+              </defs>
+
+              <rect width="1000" height="560" fill="url(#sky-gradient)" />
+              <circle id="sun" cx="110" cy="430" r="44" fill="#ff9a4d" opacity="0" />
+              <circle id="moon" cx="890" cy="520" r="30" fill="#f4efdd" opacity="0" />
+              <circle id="moon-shadow" cx="877" cy="511" r="26" fill="#8fa3b8" opacity="0" />
+              <g id="stars" fill="#fff2cf" opacity="0">
+                <circle cx="110" cy="70" r="2" /><circle cx="270" cy="118" r="1.7" />
+                <circle cx="450" cy="62" r="2.2" /><circle cx="600" cy="104" r="1.5" />
+                <circle cx="880" cy="58" r="2" /><circle cx="935" cy="150" r="1.4" />
+                <circle cx="340" cy="156" r="1.4" /><circle cx="700" cy="46" r="1.5" />
+              </g>
+              <g id="mountains">
+                <use href="#mountain-tile" x="0" />
+                <use href="#mountain-tile" x="1000" />
+              </g>
+              <g id="castles">
+                <use href="#castle-tile" x="0" />
+                <use href="#castle-tile" x="1000" />
+              </g>
+              <g id="bamboos">
+                <use href="#bamboo-tile" x="0" />
+                <use href="#bamboo-tile" x="1000" />
+              </g>
+              <path d="M0 470h1000v90H0Z" fill="url(#ground-gradient)" />
+              <path id="ground-speckle-layer" d="M0 470h1000v90H0Z" fill="url(#ground-speckles)" />
+              <path d="M0 470h1000" stroke="#c98a5a" stroke-width="4" opacity=".85" />
+              <!-- Disco-voador noturno: na frente do fundo e do chão (o
+                   feixe varre a trilha), atrás de toriis, entidades e Zora -->
+              <g id="ufo" aria-hidden="true"></g>
+              <g id="scenery" aria-hidden="true"></g>
+              <g id="entities" aria-hidden="true"></g>
+              <ellipse id="zora-shadow" cx="220" cy="474" rx="34" ry="7" fill="#17110c" opacity=".4" />
+              <g id="zora" transform="translate(220 470)"></g>
+              <g id="effects" aria-hidden="true"></g>
+              <rect id="night-overlay" width="1000" height="560" fill="url(#night-gradient)" opacity="0" pointer-events="none" />
+              <rect x="0" y="0" width="1000" height="560" fill="none" stroke="#f3ede4" stroke-width="2" opacity=".3" />
+            </svg>
+
+            <div class="scene-vignette" aria-hidden="true"></div>
+            <div class="scene-caption"><span class="caption-sparkle">✦</span> <span data-i18n="sceneCaption">Japão feudal</span></div>
+            <div class="weather-pill"><span class="weather-icon" id="weather-icon">☀</span><span id="time-of-day">DIA</span></div>
+
+            <div class="overlay" id="start-overlay">
+              <div class="overlay-card">
+                <span class="card-eyebrow"><span class="paw">✦</span> <span data-i18n="startEyebrow">a ETzinha ninja</span></span>
+                <h2><span data-i18n="startTitle">Espacialmente letal</span><br /><span data-i18n="startTitleAccent">com a katana.</span></h2>
+                <p data-i18n="instructions">Espaço corta frutas (+5; pulando, +10) e ninjas (de katana +10; do shuriken +5), e devolve shurikens para quem jogou (+10). ← atrasa, → avança, ↑ pula as pedras, ↓ agacha dos shurikens. Fruta que passar: −10. Pular o ninja de katana: −5. Deixar o ninja do shuriken passar: −10. Pedra: tropeço, −20! Cabeçada no torii: −5!</p>
+                <button class="primary-button" id="start-button" type="button">
+                  <span data-i18n="startButton">Começar corrida</span> <span aria-hidden="true">→</span>
+                </button>
+                <span class="start-hint" data-i18n="startHint">⏎ &nbsp; ou aperte espaço</span>
+              </div>
+            </div>
+
+            <div class="overlay hidden" id="pause-overlay">
+              <div class="overlay-card compact-card">
+                <span class="card-eyebrow"><span class="paw">✦</span> <span data-i18n="pauseEyebrow">pausa para um chá?</span></span>
+                <h2 data-i18n="pauseTitle">Respira, Zora.</h2>
+                <p data-i18n="pauseCopy">A trilha fica por aqui. Quando estiver pronta, é só continuar.</p>
+                <button class="primary-button" id="resume-button" type="button">
+                  <span data-i18n="resumeButton">Continuar</span> <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overlay hidden" id="gameover-overlay">
+              <div class="overlay-card compact-card">
+                <span class="card-eyebrow"><span class="paw">✦</span> <span data-i18n="gameoverEyebrow">toda corrida merece uma pausa</span></span>
+                <h2 id="gameover-title">Ops, Zora!</h2>
+                <p id="gameover-copy">Uma corrida e tanto! Que tal tentar mais uma vez?</p>
+                <button class="primary-button" id="restart-button" type="button">
+                  <span data-i18n="restartButton">Tentar de novo</span> <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="touch-controls" aria-label="Controles táteis" data-i18n-aria-label="touchControls">
+              <div class="touch-controls-group">
+                <button type="button" data-control="ArrowLeft" aria-label="Atrasar" data-i18n-aria-label="slowDown">←</button>
+                <button type="button" data-control="ArrowRight" aria-label="Avançar" data-i18n-aria-label="run">→</button>
+              </div>
+              <div class="touch-controls-group">
+                <button type="button" data-control="ArrowDown" aria-label="Agachar" data-i18n-aria-label="crouch">↓</button>
+                <button type="button" data-control="ArrowUp" aria-label="Pular" data-i18n-aria-label="jump">↑</button>
+                <button type="button" class="touch-cut" data-control=" " aria-label="Cortar com a katana" data-i18n-aria-label="cut">⚔</button>
+              </div>
+            </div>
+          </div>
+          <div class="frame-footer">
+            <span><span class="footer-paw">✦</span> <span data-i18n="obstacleWarning">cuidado com pedras, shurikens e ninjas pretos</span></span>
+            <span class="daylight-meter"><span id="daylight-progress"></span></span>
+            <span id="daylight-label">O sol ainda está alto</span>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="controls-title">
+            <span class="keyboard-icon" aria-hidden="true">⌘</span>
+            <div><strong data-i18n="controlsTitle">Como brincar</strong><small data-i18n="controlsSubtitle">você no controle!</small></div>
+          </div>
+          <span class="controls-separator"></span>
+          <div class="control-item">
+            <kbd>espaço</kbd>
+            <span><strong data-i18n="cutTitle">Cortar/Desviar</strong><small data-i18n="cutCopy">frutas, shurikens e ninjas</small></span>
+          </div>
+          <div class="control-item">
+            <span class="key-group"><kbd>←</kbd><kbd>→</kbd></span>
+            <span><strong data-i18n="paceTitle">Dosar o passo</strong><small data-i18n="paceCopy">atrasa ou avança correndo</small></span>
+          </div>
+          <div class="control-item">
+            <kbd>↑</kbd>
+            <span><strong data-i18n="jump">Pular</strong><small data-i18n="jumpCopy">pedras no caminho</small></span>
+          </div>
+          <div class="control-item">
+            <kbd>↓</kbd>
+            <span><strong data-i18n="crouchTitle">Agachar</strong><small data-i18n="crouchCopy">desvia dos shurikens</small></span>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span><span data-i18n="footerMade">feito com carinho para a Zora</span> <span class="heart">♥</span></span>
+          <span class="footer-tagline" data-i18n="footerTagline">UMA TRILHA, INFINITOS DIAS</span>
+          <span class="footer-source">
+            <a href="https://koshnarek.com" target="_blank" rel="noopener noreferrer" data-i18n="byAuthor">by Kosh Narek</a>
+          </span>
+        </footer>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>

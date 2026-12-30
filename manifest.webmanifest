@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Zora, Space Ninja — ameaças intermináveis",
+  "short_name": "Zora Ninja",
+  "description": "Corra com Zora, a ETzinha ninja, pelo Japão feudal: corte frutas, desvie de shurikens e vença os ninjas pretos.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#121014",
+  "theme_color": "#121014",
+  "icons": [
+    {
+      "src": "zora-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "zora-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
