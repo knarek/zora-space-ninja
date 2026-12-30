@@ -264,7 +264,7 @@ kbd { min-width: 25px; height: 27px; display: inline-grid; place-items: center; 
 
 /* Mobile: área jogável manda. Cena mais alta, help enxuto. */
 @media (max-width: 560px) {
-  .scene-wrap { aspect-ratio: auto; height: 52vh; min-height: 320px; }
+  .scene-wrap { aspect-ratio: 1.5; height: auto; min-height: 0; }
   .overlay-card p { display: none; }
   .overlay-card { padding: 20px 18px 18px; }
   .controls-panel { display: none; }
