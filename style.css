@@ -261,3 +261,13 @@ kbd { min-width: 25px; height: 27px; display: inline-grid; place-items: center; 
   .stat { min-width: 0; }
   .stat-divider { display: none; }
 }
+
+/* Mobile: área jogável manda. Cena mais alta, help enxuto. */
+@media (max-width: 560px) {
+  .scene-wrap { aspect-ratio: auto; height: 52vh; min-height: 320px; }
+  .overlay-card p { display: none; }
+  .overlay-card { padding: 20px 18px 18px; }
+  .controls-panel { display: none; }
+  .frame-footer > span:first-child { display: none; }
+  .game-section { padding-top: 16px; }
+}
