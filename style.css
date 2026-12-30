@@ -253,3 +253,11 @@ kbd { min-width: 25px; height: 27px; display: inline-grid; place-items: center; 
 @media (pointer: coarse) and (min-width: 761px) {
   .touch-controls { left: 16px; display: flex; justify-content: space-between; }
 }
+
+/* Mobile estreito: título e HUD empilhados, sem sobreposição. */
+@media (max-width: 560px) {
+  .game-heading { flex-direction: column; align-items: stretch; gap: 10px; padding-bottom: 14px; }
+  .stats { justify-content: space-between; gap: 8px; }
+  .stat { min-width: 0; }
+  .stat-divider { display: none; }
+}
