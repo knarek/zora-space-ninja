@@ -1,4 +1,4 @@
-const CACHE_NAME = "zora-space-ninja-v1";
+const CACHE_NAME = "zora-space-ninja-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -43,6 +43,17 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then((cachedResponse) => cachedResponse || fetch(request)),
+    caches.match(request).then((cachedResponse) => {
+      const network = fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => cachedResponse);
+      return cachedResponse || network;
+    }),
   );
 });
